@@ -9,10 +9,6 @@ public class ScriptBolinha : MonoBehaviour
     public float tempoDecorrido = 0f; //tempo q passou
     public float tInicioCrescimento = 10f; //10 segundos pra começar a crescer
     public float tempoParaSumir = 30f; //segundos ate a bola sumir
-    public float minX = 0.25f;
-    public float maxX = 11f;
-    public float minY = 1f;
-    public float maxY = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,6 +33,7 @@ public class ScriptBolinha : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        
+
+        Debug.Log("Running");
     }
 }

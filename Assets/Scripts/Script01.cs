@@ -44,7 +44,7 @@ public class Script01 : MonoBehaviour
 
             if (estaNoChao == true)
             {
-                if (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame)
+                if (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame)
                 {
                     Pular();
                 }

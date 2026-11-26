@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 // Fica num objeto vazio da cena ("SpawnerMisseis").
@@ -11,11 +12,17 @@ public class ScriptSpawnMisseis : MonoBehaviour
     public float maxX = 10f; //borda direita
     public float alturaSpawn = 3.3f; //o missil inteiro tem que nascer abaixo da Borda Superior (y ~4.85), senao fica preso nela
 
+    //public int nMisseisLancados = 0;
+
+    //public float aumentadorVelocidadeIntervalo = 0.9f; //diminui o intervalo entre misseis progressimvamente
+
     private bool bolaSumiu = false;
     private float tempoDesdeUltimo = 0f;
 
     void Update()
     {
+        //Debug.Log(nMisseisLancados);
+
         if (GameObject.FindWithTag("Gato") == null) return; //gato morreu, para de mandar missil
 
         if (!bolaSumiu)
@@ -24,6 +31,7 @@ public class ScriptSpawnMisseis : MonoBehaviour
 
             bolaSumiu = true;
             tempoDesdeUltimo = intervalo; //primeiro missil sai na hora que a bola some
+            //nMisseisLancados++;
         }
 
         tempoDesdeUltimo += Time.deltaTime;
@@ -32,6 +40,8 @@ public class ScriptSpawnMisseis : MonoBehaviour
         {
             tempoDesdeUltimo = 0f;
             SpawnMissil();
+            //nMisseisLancados++;
+            //intervalo *= aumentadorVelocidadeIntervalo;
         }
     }
 
